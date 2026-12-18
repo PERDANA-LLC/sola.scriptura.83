@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sola Scriptura 83: correlation.1</title>
+<meta name="description" content="correlation.1; correlation.2">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2a2420;--muted:#6f655a;--line:#e5dccb;--accent:#7a2331;--accent-soft:#f4e4e3;--gold:#a5823f;--mark:#ffe58a;--quote:#faf5ea}
+[data-theme=dark]{--bg:#16130f;--card:#1f1b16;--ink:#ece4d6;--muted:#a99d8c;--line:#352e25;--accent:#e4848f;--accent-soft:#3a2125;--gold:#d4b06a;--mark:#6b5410;--quote:#262019}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;transition:background .2s,color .2s}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:40}
+.ui{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{max-width:1280px;margin:0 auto;padding:48px 24px 24px}
+.kicker{font:600 12px/1 -apple-system,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1.site{font-size:clamp(28px,4vw,46px);line-height:1.12;margin:12px 0 10px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:17px;max-width:900px;margin:0}
+.toolbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toolbar .in{max-width:1280px;margin:0 auto;padding:10px 24px;display:flex;gap:8px;align-items:center}
+.toolbar input{flex:1;min-width:0;font:15px -apple-system,system-ui,sans-serif;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn{font:600 14px -apple-system,system-ui,sans-serif;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+#menu{display:none}
+#hits{font:13px -apple-system,system-ui,sans-serif;color:var(--muted);white-space:nowrap}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 24px 80px;display:grid;grid-template-columns:280px minmax(0,1fr) 220px;gap:32px}
+.wrap.single{grid-template-columns:minmax(0,1fr) 220px}
+.wrap.single #docs{display:none}
+aside{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;font:14px/1.4 -apple-system,system-ui,sans-serif}
+aside h4{margin:0 0 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#docs a{display:block;padding:8px 10px;border-left:2px solid var(--line);color:var(--muted);text-decoration:none}
+#docs a .dt{display:block;color:var(--ink)}
+#docs a .df{display:block;font-size:11.5px;opacity:.75;margin-top:2px;word-break:break-all}
+#docs a .hc{float:right;background:var(--mark);color:var(--ink);border-radius:999px;padding:0 7px;font-size:11px;margin-left:6px}
+#docs a.active,#docs a:hover{border-color:var(--accent);background:var(--accent-soft)}
+#docs a.dim{opacity:.35}
+#docs .grp{margin:16px 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+#toc a{display:block;padding:4px 8px;color:var(--muted);text-decoration:none;border-left:2px solid transparent}
+#toc a.h3{padding-left:20px;font-size:13px}
+#toc a.on,#toc a:hover{color:var(--accent);border-color:var(--accent)}
+main{min-width:0}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 48px 40px;box-shadow:0 1px 0 var(--line)}
+.docmeta{font:13px -apple-system,system-ui,sans-serif;color:var(--muted);padding-top:20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+article h1{font-size:32px;line-height:1.2;margin:24px 0 12px;color:var(--accent)}
+article h2{font-size:25px;line-height:1.25;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line);scroll-margin-top:80px}
+article h3{font-size:20px;margin:28px 0 8px;scroll-margin-top:80px}
+article h4,article h5{font-size:17px;margin:22px 0 6px}
+article a{color:var(--accent)}
+article blockquote{margin:18px 0;padding:12px 20px;background:var(--quote);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;font-style:italic}
+article blockquote p{margin:6px 0}
+article table{border-collapse:collapse;width:100%;margin:18px 0;font-size:15.5px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+article th{background:var(--accent-soft)}
+article{overflow-wrap:break-word}
+article code{overflow-wrap:anywhere;font:14px ui-monospace,Menlo,monospace;background:var(--quote);padding:1px 5px;border-radius:5px}
+article pre{background:var(--quote);padding:14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap}
+article pre code{background:none;padding:0;white-space:pre-wrap}
+article hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+article img{max-width:100%}
+article sup{color:var(--gold);font-size:.7em}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+mark.cur{outline:2px solid var(--accent)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.pager .btn{max-width:48%;overflow:hidden;text-overflow:ellipsis}
+#top{position:fixed;right:20px;bottom:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+#top.show{opacity:1;pointer-events:auto}
+footer{max-width:1280px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font:13px -apple-system,system-ui,sans-serif}
+@media (max-width:1100px){.wrap{grid-template-columns:260px minmax(0,1fr)}.wrap.single{grid-template-columns:minmax(0,1fr)}#tocbox{display:none}}
+@media (max-width:760px){
+ body{font-size:17px}
+ .wrap{grid-template-columns:1fr;padding:16px 12px 60px}
+ #menu{display:inline-block}
+ .wrap.single #menu{display:none}
+ #docs{position:fixed;left:0;top:0;bottom:0;width:86%;max-width:340px;max-height:none;background:var(--card);z-index:50;padding:20px;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.25)}
+ #docs.open{transform:none}
+ article{padding:6px 18px 28px;border-radius:14px}
+ header{padding:32px 16px 16px}
+ .toolbar .in{padding:8px 12px}
+}
+@media print{.toolbar,aside,#progress,#top,.pager,footer{display:none!important}.wrap{display:block;padding:0}article{border:0;padding:0}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header>
+  <div class="kicker">Sola Scriptura · Study 83 · KJV · 2 studies</div>
+  <h1 class="site">Sola Scriptura Study 83</h1>
+  <p class="sub">correlation.1; correlation.2</p>
+</header>
+<div class="toolbar ui"><div class="in">
+  <button class="btn" id="menu" aria-label="Show studies">☰ Studies</button>
+  <input id="q" type="search" placeholder="Search every study in this page…" aria-label="Search">
+  <span id="hits"></span>
+  <button class="btn" id="prevhit" title="Previous match">↑</button>
+  <button class="btn" id="nexthit" title="Next match">↓</button>
+  <button class="btn" id="smaller" title="Smaller text">A−</button>
+  <button class="btn" id="bigger" title="Larger text">A+</button>
+  <button class="btn" id="theme" title="Light or dark">◐</button>
+  <button class="btn" id="print" title="Print this study">⎙</button>
+</div></div>
+<div class="wrap" id="wrap">
+  <aside id="docs"><h4>Studies in this folder</h4>
+<a href="#d0" data-i="0"><span class="dt">correlation.1</span><span class="df">correlation.1.md</span></a>
+<a href="#d1" data-i="1"><span class="dt">correlation.2</span><span class="df">correlation.2.md</span></a>
+  </aside>
+  <main>
+    <article id="doc"></article>
+    <div class="pager ui"><button class="btn" id="prev"></button><button class="btn" id="next"></button></div>
+  </main>
+  <aside id="tocbox"><h4>On this page</h4><nav id="toc"></nav></aside>
+</div>
+<footer>Scripture quotations are from the King James Version (KJV). Sola Scriptura study 83.</footer>
+<button class="btn ui" id="top" title="Back to top">↑ Top</button>
+<div id="store" hidden>
+<template id="t0" data-title="correlation.1" data-file="correlation.1.md"><p>Based on the expository study and cross-reference framework in KJV_Zero_to_Hero_1_Timothy_4_14.docx, the core verse states:</p>
+<blockquote>
+<p><em>“Neglect not the gift that is in thee, which was given thee by prophecy, with the laying on of the hands of the presbytery.”</em> (1 Timothy 4:14, KJV)</p>
+</blockquote>
+<p>The study guide organizes the related scriptures into three distinct interconnected categories: <strong>Spiritual Gifts (<code>charisma</code>)</strong>, <strong>Prophecy (<code>propheteia</code>)</strong>, and <strong>The Laying on of Hands by the Presbytery (<code>presbyterion</code> / <code>epithesis cheiron</code>)</strong>.</p>
+<hr />
+<h3>1. The Direct Companion Passages (Timothy’s Calling)</h3>
+<p>The study guide highlights two immediate companions that complete the historical picture of Timothy:</p>
+<ul>
+<li><strong>2 Timothy 1:6–7:</strong><br />
+<em>“Wherefore I put thee in remembrance that thou stir up the gift of God, which is in thee by the putting on of my hands. For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.”</em><br />
+<em>(Shows that Paul was personally involved alongside the presbytery, and emphasizes that the gift originates from God and must be actively fanned into flame).</em></li>
+<li><strong>1 Timothy 1:18:</strong><br />
+<em>“This charge I commit unto thee, son Timothy, according to the prophecies which went before on thee, that thou by them mightest war a good warfare.”</em><br />
+<em>(Shows that prophetic words identified and confirmed Timothy’s calling in advance to encourage him in pastoral warfare).</em></li>
+</ul>
+<hr />
+<h3>2. Scriptures on Spiritual Gifts (<code>charisma</code>, G5486)</h3>
+<p>The guide tracks all <strong>17 occurrences</strong> of <em>charisma</em> in the Textus Receptus and groups them according to who gives them, why they are given, and the sin of neglect:</p>
+<h4>A. God as the Sovereign Giver</h4>
+<ul>
+<li><strong>1 Corinthians 12:4–11, 18:</strong><br />
+<em>“Now there are diversities of gifts, but the same Spirit... But all these worketh that one and the selfsame Spirit, dividing to every man severally as he will... But now hath God set the members every one of them in the body, as it hath pleased him.”</em><br />
+<em>(Refutes the idea that human presbyteries generate gifts; the Spirit sovereignly distributes them).</em></li>
+<li><strong>Ephesians 4:7–12 (cf. Psalm 68:18):</strong><br />
+<em>“Wherefore he saith, When he ascended up on high, he led captivity captive, and gave gifts unto men... for the perfecting of the saints, for the work of the ministry, for the edifying of the body of Christ.”</em></li>
+</ul>
+<h4>B. Purpose: Mutual Profit and Stewardship</h4>
+<ul>
+<li><strong>1 Peter 4:10–11:</strong><br />
+<em>“As every man hath received the gift, even so minister the same one to another, as good stewards of the manifold grace of God.”</em></li>
+<li><strong>Romans 12:4–8:</strong><br />
+<em>“Having then gifts differing according to the grace that is given to us, whether prophecy, let us prophesy according to the proportion of faith; or ministry... or he that teacheth...”</em></li>
+<li><strong>1 Corinthians 14:12:</strong><br />
+<em>“Even so ye, forasmuch as ye are zealous of spiritual gifts, seek that ye may excel to the edifying of the church.”</em></li>
+</ul>
+<h4>C. Accountability and Warning Against Neglect</h4>
+<ul>
+<li><strong>Colossians 4:17:</strong><br />
+<em>“And say to Archippus, Take heed to the ministry which thou hast received in the Lord, that thou fulfil it.”</em></li>
+<li><strong>Matthew 25:25–28 / Luke 19:20–24 (Parable of the Talents/Pounds):</strong><br />
+<em>“I was afraid, and went and hid thy talent in the earth... His lord answered and said unto him, Thou wicked and slothful servant... Take therefore the talent from him.”</em></li>
+<li><strong>Romans 1:11–12:</strong><br />
+<em>“For I long to see you, that I may impart unto you some spiritual gift, to the end ye may be established; That is, that I may be comforted together with you by the mutual faith both of you and me.”</em></li>
+</ul>
+<p><em>(The complete 17 NT uses noted in Part C of the docx: Rom 1:11; 5:15, 16; 6:23; 11:29; 12:6; 1 Cor 1:7; 7:7; 12:4, 9, 28, 30, 31; 2 Cor 1:11; 1 Tim 4:14; 2 Tim 1:6; 1 Pet 4:10).</em></p>
+<hr />
+<h3>3. Scriptures on Prophecy (<code>propheteia</code>, G4394)</h3>
+<p>The study answers whether prophecy is required to impart gifts by comparing Timothy’s situation with the rest of the New Testament:</p>
+<h4>A. Prophecy Pointing Out / Commissioning Servants</h4>
+<ul>
+<li><strong>Acts 13:1–3:</strong><br />
+<em>“Now there were in the church that was at Antioch certain prophets and teachers... As they ministered to the Lord, and fasted, the Holy Ghost said, Separate me Barnabas and Saul for the work whereunto I have called them. And when they had fasted and prayed, and laid their hands on them, they sent them away.”</em><br />
+<em>(Prophetic utterance named the servants God had already called before hands were laid).</em></li>
+</ul>
+<h4>B. Prophetic Operation and Testing in the Church</h4>
+<ul>
+<li><strong>1 Thessalonians 5:19–21:</strong><br />
+<em>“Quench not the Spirit. Despise not prophesyings. Prove all things; hold fast that which is good.”</em></li>
+<li><strong>1 Corinthians 14:1, 3, 29, 32:</strong><br />
+<em>“Follow after charity, and desire spiritual gifts, but rather that ye may prophesy... But he that prophesieth speaketh unto men to edification, and exhortation, and comfort... Let the prophets speak two or three, and let the other judge... And the spirits of the prophets are subject to the prophets.”</em></li>
+<li><strong>Acts 11:27–28; 21:10–11:</strong> Prophetic ministry of Agabus.</li>
+<li><strong>2 Peter 1:20–21:</strong> Holy men of God moved by the Holy Ghost.</li>
+</ul>
+<h4>C. Servants Appointed Without Prophecy (Character Testing)</h4>
+<p>The document emphasizes that prophecy is <strong>not</strong> an absolute prerequisite for appointing leaders:
+* <strong>Acts 6:3–6:</strong> The seven deacons were chosen by the congregation based on being <em>“of honest report, full of the Holy Ghost and wisdom,”</em> not by a prophetic oracle.
+* <strong>1 Timothy 3:1–10 &amp; Titus 1:5–9:</strong> Qualifications for bishops and deacons rely on tested, proven moral character and sound doctrine (<em>“And let these also first be proved”</em>).</p>
+<hr />
+<h3>4. Scriptures on the Laying on of Hands (<code>epithesis cheiron</code>, G1936 / G2007)</h3>
+<p>The document (Lesson 7 &amp; Figure 9) classifies the laying on of hands across Scripture into five distinct biblical purposes:</p>
+<h4>A. Public Setting Apart / Ordination for Office (Timothy’s Category)</h4>
+<ul>
+<li><strong>Numbers 27:18–23 (Moses on Joshua):</strong><br />
+<em>“Take thee Joshua the son of Nun, a man in whom is the spirit, and lay thine hand upon him... and give him a charge in their sight. And thou shalt put some of thine honour upon him, that all the congregation of the children of Israel may be obedient.”</em><br />
+<em>(Joshua already possessed the Spirit; the hands conferred public authority and recognition).</em></li>
+<li><strong>Deuteronomy 34:9:</strong><br />
+<em>“And Joshua the son of Nun was full of the spirit of wisdom; for Moses had laid his hands upon him: and the children of Israel hearkened unto him.”</em></li>
+<li><strong>Acts 6:6:</strong><br />
+<em>“Whom they set before the apostles: and when they had prayed, they laid their hands on them.”</em></li>
+<li><strong>Acts 13:3:</strong><br />
+<em>“And when they had fasted and prayed, and laid their hands on them, they sent them away.”</em></li>
+<li><strong>1 Timothy 5:22 (The Caution):</strong><br />
+<em>“Lay hands suddenly on no man, neither be partaker of other men's sins: keep thyself pure.”</em></li>
+</ul>
+<h4>B. Apostolic Impartation / Special Redemptive Transition</h4>
+<ul>
+<li><strong>Acts 8:17–20:</strong> Peter and John in Samaria (<em>“Then laid they their hands on them, and they received the Holy Ghost”</em>; Simon was rebuked for treating God's gift as a commodity).</li>
+<li><strong>Acts 19:6:</strong> Paul at Ephesus (<em>“And when Paul had laid his hands upon them, the Holy Ghost came on them; and they spake with tongues, and prophesied”</em>).</li>
+<li><strong>Contrast — Acts 10:44:</strong> Cornelius and the Gentiles receive the Holy Spirit directly through hearing the gospel, with <strong>no laying on of hands</strong>.</li>
+</ul>
+<h4>C. Elemental Principle of Doctrine</h4>
+<ul>
+<li><strong>Hebrews 6:1–2:</strong><br />
+<em>“Therefore leaving the principles of the doctrine of Christ... of the doctrine of baptisms, and of laying on of hands, and of resurrection of the dead, and of eternal judgment.”</em></li>
+</ul>
+<h4>D. Healing and Blessing</h4>
+<ul>
+<li><strong>Mark 16:18 / Acts 9:17 / Acts 28:8:</strong> Laying hands on the sick to recover (e.g., Ananias on Saul).</li>
+<li><strong>Matthew 19:13–15:</strong> Jesus laying hands upon little children to bless them.</li>
+</ul>
+<h4>E. Old Testament Sacrificial Transfer</h4>
+<ul>
+<li><strong>Leviticus 1:4; 16:21:</strong> Laying hands upon the head of the burnt offering or scapegoat to symbolize identification and transfer of sin.</li>
+</ul>
+<hr />
+<h3>5. Scriptures on the Presbytery (<code>presbyterion</code>, G4244) &amp; Elders (<code>presbuteros</code>)</h3>
+<h4>A. The Word “Presbytery” (<code>presbyterion</code>, G4244)</h4>
+<p>This exact Greek word occurs only <strong>3 times</strong> in the New Testament:
+1. <strong>1 Timothy 4:14:</strong> The council of Christian elders acting together in the local assembly.
+2. <strong>Luke 22:66:</strong> <em>“the elders of the people [presbyterion] and the chief priests and the scribes came together...”</em>
+3. <strong>Acts 22:5:</strong> <em>“the high priest doth bear me witness, and all the estate of the elders [presbyterion]...”</em></p>
+<h4>B. Eldership Acting Together in Ministry and Appointment</h4>
+<ul>
+<li><strong>Exodus 3:16 &amp; Numbers 11:16–17:</strong> Moses gathers the seventy elders of Israel; God places the Spirit upon them.</li>
+<li><strong>Acts 14:23:</strong><br />
+<em>“And when they had ordained them elders in every church, and had prayed with fasting, they commended them to the Lord...”</em></li>
+<li><strong>Acts 20:17, 28:</strong><br />
+  Paul calls the <em>elders</em> (<code>presbuterous</code>) of Ephesus and calls them <em>overseers</em> (<code>episkopous</code>), demonstrating they are the same pastoral body.</li>
+<li><strong>Titus 1:5:</strong><br />
+<em>“For this cause left I thee in Crete, that thou shouldest set in order the things that are wanting, and ordain elders in every city, as I had appointed thee.”</em></li>
+<li><strong>1 Timothy 5:17:</strong><br />
+<em>“Let the elders that rule well be counted worthy of double honour, especially they who labour in the word and doctrine.”</em></li>
+<li><strong>James 5:14:</strong><br />
+<em>“Is any sick among you? let him call for the elders of the church; and let them pray over him, anointing him with oil in the name of the Lord.”</em></li>
+<li><strong>1 Peter 5:1–3:</strong><br />
+<em>“The elders which are among you I exhort, who am also an elder... Feed the flock of God which is among you, taking the oversight thereof...”</em></li>
+</ul>
+<hr />
+<h3>Summary of How the Guide Connects Them</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Element in 1 Tim 4:14</th>
+<th style="text-align: left;">Primary Old / New Testament Cross-References</th>
+<th style="text-align: left;">Core Biblical Principle Established in Guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Spiritual Gift</strong> (<em>charisma</em>)</td>
+<td style="text-align: left;">2 Tim 1:6; 1 Cor 12:4–11; 1 Pet 4:10–11; Rom 12:6–8; Matt 25:14–30</td>
+<td style="text-align: left;">Sovereignty of God in giving; every member receives; gifts must be actively exercised for the edification of the body, not neglected.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>By Prophecy</strong> (<em>propheteia</em>)</td>
+<td style="text-align: left;">1 Tim 1:18; Acts 13:1–3; 1 Thess 5:19–21; 1 Cor 14:1–33; Acts 6:3</td>
+<td style="text-align: left;">Pointed Timothy out and confirmed his calling; but gifts are not restricted to churches with active prophecy, as normal appointments follow proven character (1 Tim 3).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Laying on of Hands</strong> (<em>epithesis cheiron</em>)</td>
+<td style="text-align: left;">Num 27:18–23; Acts 6:6; Acts 13:3; 1 Tim 5:22; Heb 6:2</td>
+<td style="text-align: left;">Public recognition, symbolic commissioning, and pastoral charge by the leadership; never to be done hastily (<em>“suddenly on no man”</em>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Presbytery</strong> (<em>presbyterion</em>)</td>
+<td style="text-align: left;">Luke 22:66; Acts 22:5; Acts 14:23; Acts 20:17, 28; Titus 1:5</td>
+<td style="text-align: left;">A collegiate body of elders acting together to test, approve, and spiritually oversee ministers and the local congregation.</td>
+</tr>
+</tbody>
+</table></template>
+<template id="t1" data-title="correlation.2" data-file="correlation.2.md"><p>Based on correlation.1.md and its expository study of 1 Timothy 4:14, <strong>spiritual warfare is not an auxiliary topic—it is the explicit purpose for which Timothy’s gift was given, prophesied, and commissioned.</strong></p>
+<p>Below are all the scriptures connecting the themes in correlation.1.md directly to <strong>spiritual warfare</strong>, categorized by their direct biblical links.</p>
+<hr />
+<h3>1. The Core Link: Prophecy as Weapons for Battle</h3>
+<p>In correlation.1.md, <strong>1 Timothy 1:18</strong> is cited as the primary companion verse explaining why prophecies accompanied Timothy’s calling:</p>
+<ul>
+<li><strong>1 Timothy 1:18–19:</strong><blockquote>
+<p><em>“This charge I commit unto thee, son Timothy, </em><em>according to the prophecies which went before on thee, that thou by them mightest war a good warfare;</em><em> Holding faith, and a good conscience; which some having put away concerning faith have made shipwreck.”</em></p>
+</blockquote>
+</li>
+<li><strong>Connection:</strong> The prophetic words given over Timothy were not sentimental; they were spiritual ammunition. In times of discouragement and demonic opposition, Timothy was commanded to recall those prophecies to wage aggressive spiritual warfare (<em>“war a good warfare”</em>).</li>
+</ul>
+<hr />
+<h3>2. The Battlefront of 1 Timothy 4: Seducing Spirits and Doctrines of Devils</h3>
+<p>In correlation.1.md, the context of 1 Timothy 4 shows <em>why</em> Timothy could not afford to neglect his spiritual gift. The chapter opens with an active demonic onslaught against the church:</p>
+<ul>
+<li><strong>1 Timothy 4:1–3:</strong><blockquote>
+<p><em>“Now the Spirit speaketh expressly, that in the latter times some shall depart from the faith, </em><em>giving heed to seducing spirits, and doctrines of devils; Speaking lies in hypocrisy; having their conscience seared with a hot iron;</em><em> Forbidding to marry, and commanding to abstain from meats...”</em></p>
+</blockquote>
+</li>
+<li><strong>1 Timothy 4:16:</strong><blockquote>
+<p><em>“Take heed unto thyself, and unto the doctrine; continue in them: </em><em>for in doing this thou shalt both save thyself, and them that hear thee.</em><em>”</em></p>
+</blockquote>
+</li>
+<li><strong>Connection:</strong> The ministerial gift given to Timothy by the presbytery was the defensive and offensive weapon appointed by God to rescue the flock from <em>“seducing spirits”</em> and <em>“doctrines of devils.”</em> Neglecting the gift meant leaving the church defenseless against demonic deception.</li>
+</ul>
+<hr />
+<h3>3. Stirring Up the Gift Against the Spirit of Fear (The Soldier Metaphor)</h3>
+<p>In correlation.1.md, <strong>2 Timothy 1:6–7</strong> pairs the laying on of hands with overcoming spiritual intimidation:</p>
+<ul>
+<li><strong>2 Timothy 1:6–7:</strong><blockquote>
+<p><em>“Wherefore I put thee in remembrance that thou </em><em>stir up the gift of God</em><em>, which is in thee by the putting on of my hands. </em><em>For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.</em><em>”</em></p>
+</blockquote>
+</li>
+<li><strong>2 Timothy 2:3–4:</strong><blockquote>
+<p><em>“Thou therefore </em><em>endure hardness, as a good soldier of Jesus Christ. No man that warreth entangleth himself with the affairs of this life; that he may please him who hath chosen him to be a soldier.</em><em>”</em></p>
+</blockquote>
+</li>
+<li><strong>1 Timothy 6:12:</strong><blockquote>
+<p><em>“</em><em>Fight the good fight of faith</em><em>, lay hold on eternal life, whereunto thou art also called, and hast professed a good profession before many witnesses.”</em></p>
+</blockquote>
+</li>
+<li><strong>2 Timothy 4:7:</strong><blockquote>
+<p><em>“</em><em>I have fought a good fight</em><em>, I have finished my course, I have kept the faith.”</em></p>
+</blockquote>
+</li>
+<li><strong>Connection:</strong> Timothy faced timidity and fear. Paul commands him to rekindle (<em>anazōpyrein</em>) the gift because spiritual soldiers cannot afford paralysis when under fire.</li>
+</ul>
+<hr />
+<h3>4. Spiritual Warfare in Ephesus: The Armor of God</h3>
+<p>Timothy was stationed by Paul specifically in <strong>Ephesus</strong> (<em>1 Tim 1:3: “As I besought thee to abide still at Ephesus”</em>). Paul had already instructed that very congregation on how to wage war against the demonic hierarchy:</p>
+<ul>
+<li><strong>Ephesians 6:10–18:</strong><blockquote>
+<p><em>“Finally, my brethren, be strong in the Lord, and in the power of his might. </em><em>Put on the whole armour of God, that ye may be able to stand against the wiles of the devil. For we wrestle not against flesh and blood, but against principalities, against powers, against the rulers of the darkness of this world, against spiritual wickedness in high places.</em><em> Wherefore take unto you the whole armour of God, that ye may be able to withstand in the evil day, and having done all, to stand... praying always with all prayer and supplication in the Spirit...”</em></p>
+</blockquote>
+</li>
+<li><strong>2 Corinthians 10:3–5:</strong><blockquote>
+<p><em>“For though we walk in the flesh, </em><em>we do not war after the flesh: (For the weapons of our warfare are not carnal, but mighty through God to the pulling down of strong holds;)</em><em> Casting down imaginations, and every high thing that exalteth itself against the knowledge of God, and bringing into captivity every thought to the obedience of Christ;”</em></p>
+</blockquote>
+</li>
+<li><strong>Connection:</strong> The spiritual gifts (<em>charisma</em>), prayer, and sound doctrine given to the Ephesian leaders were the non-carnal weapons meant to demolish satanic strongholds.</li>
+</ul>
+<hr />
+<h3>5. Demonic Retaliation Following Ordination (The Pattern in Acts)</h3>
+<p>correlation.1.md highlights <strong>Acts 13:1–3</strong> as the pattern where prophecy and laying on of hands sent out Barnabas and Saul. Notice what happened <strong>immediately</strong> after that ordination:</p>
+<ul>
+<li><strong>Acts 13:3, 6–10:</strong><blockquote>
+<p><em>“And when they had fasted and prayed, and laid their hands on them, they sent them away... they found a certain sorcerer, a false prophet, a Jew, whose name was Bar-jesus... But Elymas the sorcerer... withstood them, seeking to turn away the deputy from the faith. Then Saul, (who also is called Paul,) filled with the Holy Ghost, set his eyes on him, And said, </em><em>O full of all subtilty and all mischief, thou child of the devil, thou enemy of all righteousness, wilt thou not cease to pervert the right ways of the Lord?</em><em>”</em></p>
+</blockquote>
+</li>
+<li><strong>Acts 19:6, 11–16 (Ephesus):</strong><blockquote>
+<p>Hands were laid on believers (<em>v. 6</em>), accompanied by extraordinary miracles (<em>v. 11–12</em>), which immediately ignited a direct conflict with demonic powers and the seven sons of Sceva (<em>v. 13–16</em>).</p>
+</blockquote>
+</li>
+<li><strong>Connection:</strong> In Scripture, whenever hands are laid on servants and spiritual gifts are released, a direct clash with demonic forces and sorcery immediately ensues.</li>
+</ul>
+<hr />
+<h3>6. Pastoral Oversight and the Snares of the Devil</h3>
+<p>In correlation.1.md, the document lists scriptures on the presbytery, elders, and deacons. The New Testament explicitly warns that leadership is the devil’s primary target:</p>
+<ul>
+<li><strong>1 Timothy 3:6–7 (Qualifications of Elders):</strong><blockquote>
+<p><em>“Not a novice, </em><em>lest being lifted up with pride he fall into the condemnation of the devil.</em><em> Moreover he must have a good report of them which are without; </em><em>lest he fall into reproach and the snare of the devil.</em><em>”</em></p>
+</blockquote>
+</li>
+<li><strong>2 Timothy 2:24–26 (Deliverance Ministry of the Pastor):</strong><blockquote>
+<p><em>“And the servant of the Lord must not strive; but be gentle unto all men, apt to teach, patient, in meekness instructing those that oppose themselves; if God peradventure will give them repentance to the acknowledging of the truth; </em><em>And that they may recover themselves out of the snare of the devil, who are taken captive by him at his will.</em><em>”</em></p>
+</blockquote>
+</li>
+<li><strong>1 Peter 5:1–2, 8–9 (Elders and the Roaring Lion):</strong><blockquote>
+<p><em>“The elders which are among you I exhort... Feed the flock of God... </em><em>Be sober, be vigilant; because your adversary the devil, as a roaring lion, walketh about, seeking whom he may devour: Whom resist stedfast in the faith...</em><em>”</em></p>
+</blockquote>
+</li>
+<li><strong>James 4:7 (paired with the elders praying in James 5:14):</strong><blockquote>
+<p><em>“Submit yourselves therefore to God. </em><em>Resist the devil, and he will flee from you.</em><em>”</em></p>
+</blockquote>
+</li>
+</ul>
+<hr />
+<h3>Summary Table: Correlation with Spiritual Warfare</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Section in <code>correlation.1.md</code></th>
+<th style="text-align: left;">Primary Passage</th>
+<th style="text-align: left;">Warfare Cross-Reference</th>
+<th style="text-align: left;">Spiritual Warfare Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>By Prophecy</strong></td>
+<td style="text-align: left;">1 Tim 1:18; 4:14</td>
+<td style="text-align: left;"><strong>1 Tim 1:18–19; 1 Thess 5:19–21</strong></td>
+<td style="text-align: left;">Prophecies are weaponized memory; they supply courage to <em>“war a good warfare.”</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Neglect Not the Gift</strong></td>
+<td style="text-align: left;">1 Tim 4:14–16</td>
+<td style="text-align: left;"><strong>1 Tim 4:1–3; Eph 6:11–18</strong></td>
+<td style="text-align: left;">Neglecting the gift exposes the assembly to <em>“seducing spirits”</em> and <em>“doctrines of devils.”</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Laying on of Hands</strong></td>
+<td style="text-align: left;">2 Tim 1:6; Acts 13:3</td>
+<td style="text-align: left;"><strong>2 Tim 1:7; 2:3–4; Acts 13:6–10</strong></td>
+<td style="text-align: left;">Setting apart leaders breaks the <em>“spirit of fear”</em> and invites direct confrontation with satanic resistance (Elymas, Ephesus).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Presbytery &amp; Elders</strong></td>
+<td style="text-align: left;">1 Tim 3:1–10; 1 Pet 5:1–4</td>
+<td style="text-align: left;"><strong>1 Tim 3:6–7; 2 Tim 2:26; 1 Pet 5:8–9</strong></td>
+<td style="text-align: left;">Elders guard the church perimeter against the <em>“snare of the devil”</em> and the <em>“roaring lion.”</em></td>
+</tr>
+</tbody>
+</table></template>
+</div>
+<script>
+(function(){
+  var T=[].slice.call(document.querySelectorAll('#store template'));
+  var links=[].slice.call(document.querySelectorAll('#docs a[data-i]'));
+  var doc=document.getElementById('doc'),toc=document.getElementById('toc'),q=document.getElementById('q'),hits=document.getElementById('hits');
+  var wrap=document.getElementById('wrap'),docsEl=document.getElementById('docs');
+  if(T.length<2) wrap.classList.add('single');
+  var cur=-1,marks=[],mi=-1;
+  var text=T.map(function(t){return (t.content.textContent||'').toLowerCase();});
+  var root=document.documentElement,st=localStorage;
+  var fs=+(st.getItem('ss-fs')||18);
+  function applyFs(){document.body.style.fontSize=fs+'px';}
+  applyFs();
+  if(st.getItem('ss-theme')) root.dataset.theme=st.getItem('ss-theme');
+  else if(matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme='dark';
+  function slug(s,used){var b=s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'s',x=b,k=2;while(used[x])x=b+'-'+k++;used[x]=1;return x;}
+  function show(i,keepScroll){
+    if(i<0||i>=T.length)return;
+    cur=i;
+    var t=T[i];
+    doc.innerHTML='<div class="docmeta ui"><span>'+(i+1)+' of '+T.length+'</span><span>'+t.dataset.file.replace(/</g,'&lt;')+'</span></div>';
+    doc.appendChild(t.content.cloneNode(true));
+    links.forEach(function(a){a.classList.toggle('active',+a.dataset.i===i);});
+    var used={},hs=doc.querySelectorAll('h2,h3');toc.innerHTML='';
+    hs.forEach(function(h){h.id=slug(h.textContent,used);var a=document.createElement('a');a.href='#';a.textContent=h.textContent;a.className=h.tagName.toLowerCase();a.onclick=function(e){e.preventDefault();h.scrollIntoView({behavior:'smooth'});};toc.appendChild(a);});
+    var p=document.getElementById('prev'),n=document.getElementById('next');
+    p.style.visibility=i>0?'visible':'hidden';n.style.visibility=i<T.length-1?'visible':'hidden';
+    if(i>0)p.textContent='← '+T[i-1].dataset.title;
+    if(i<T.length-1)n.textContent=T[i+1].dataset.title+' →';
+    document.title=t.dataset.title+' · Sola Scriptura 83';
+    if(location.hash!=='#d'+i)history.replaceState(null,'','#d'+i);
+    highlight();
+    if(!keepScroll)window.scrollTo({top:document.querySelector('.toolbar').offsetTop,behavior:'auto'});
+    docsEl.classList.remove('open');
+  }
+  links.forEach(function(a){a.onclick=function(e){e.preventDefault();show(+a.dataset.i);};});
+  document.getElementById('prev').onclick=function(){show(cur-1);};
+  document.getElementById('next').onclick=function(){show(cur+1);};
+  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+  function highlight(){
+    marks=[];mi=-1;
+    var term=q.value.trim();
+    if(term.length<2){hits.textContent='';return;}
+    var re=new RegExp(esc(term),'gi');
+    var w=document.createTreeWalker(doc,NodeFilter.SHOW_TEXT,null),nodes=[],nd;
+    while(nd=w.nextNode()){if(nd.nodeValue.trim()&&!/^(SCRIPT|STYLE)$/.test(nd.parentNode.nodeName))nodes.push(nd);}
+    nodes.forEach(function(n){
+      var v=n.nodeValue;re.lastIndex=0;if(!re.test(v))return;re.lastIndex=0;
+      var f=document.createDocumentFragment(),last=0,m;
+      while(m=re.exec(v)){f.appendChild(document.createTextNode(v.slice(last,m.index)));var mk=document.createElement('mark');mk.textContent=m[0];f.appendChild(mk);marks.push(mk);last=m.index+m[0].length;}
+      f.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(f,n);
+    });
+    hits.textContent=marks.length+' here';
+  }
+  function step(d){if(!marks.length)return;if(mi>=0)marks[mi].classList.remove('cur');mi=(mi+d+marks.length)%marks.length;marks[mi].classList.add('cur');marks[mi].scrollIntoView({block:'center'});hits.textContent=(mi+1)+' / '+marks.length+' here';}
+  var timer;
+  q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){
+    var term=q.value.trim().toLowerCase(),first=-1;
+    links.forEach(function(a){
+      var i=+a.dataset.i,c=0,old=a.querySelector('.hc');if(old)old.remove();
+      if(term.length>=2){var s=text[i],p=s.indexOf(term);while(p>-1){c++;p=s.indexOf(term,p+term.length);}
+        a.classList.toggle('dim',!c);if(c){if(first<0)first=i;var b=document.createElement('span');b.className='hc';b.textContent=c;a.querySelector('.dt').prepend(b);}}
+      else a.classList.remove('dim');
+    });
+    show(term.length>=2&&first>=0&&text[cur].indexOf(term)<0?first:cur,true);
+  },250);});
+  q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();step(e.shiftKey?-1:1);}});
+  document.getElementById('nexthit').onclick=function(){step(1);};
+  document.getElementById('prevhit').onclick=function(){step(-1);};
+  document.getElementById('bigger').onclick=function(){fs=Math.min(26,fs+1);st.setItem('ss-fs',fs);applyFs();};
+  document.getElementById('smaller').onclick=function(){fs=Math.max(14,fs-1);st.setItem('ss-fs',fs);applyFs();};
+  document.getElementById('theme').onclick=function(){var d=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=d;st.setItem('ss-theme',d);};
+  document.getElementById('print').onclick=function(){window.print();};
+  document.getElementById('menu').onclick=function(){docsEl.classList.toggle('open');};
+  var top=document.getElementById('top');top.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
+  var bar=document.getElementById('progress');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+    top.classList.toggle('show',h.scrollTop>600);
+    var on=null;toc.querySelectorAll('a').forEach(function(a,k){var hh=doc.querySelectorAll('h2,h3')[k];if(hh&&hh.getBoundingClientRect().top<120)on=a;a.classList.remove('on');});
+    if(on)on.classList.add('on');
+  },{passive:true});
+  window.addEventListener('hashchange',function(){var m=location.hash.match(/^#d(\d+)$/);if(m&&+m[1]!==cur)show(+m[1]);});
+  var m=location.hash.match(/^#d(\d+)$/);show(m?Math.min(+m[1],T.length-1):0,true);
+})();
+</script>
+</body>
+</html>
